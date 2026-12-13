@@ -12,10 +12,10 @@
   <link rel="stylesheet" href="stylesheet.css">
   <link rel="stylesheet" href="assets/reference-publications.css">
   <link rel="stylesheet" href="assets/academic-glass.css">
-  <link rel="stylesheet" href="assets/zhou-home.css?v=featured-projects">
+  <link rel="stylesheet" href="assets/zhou-home.css?v=publication-groups">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('zhou-theme') || 'light'; } catch {}</script>
   <script defer src="assets/ascii-ocean.js"></script>
-  <script defer src="assets/zhou-home.js"></script>
+  <script defer src="assets/zhou-home.js?v=publication-groups"></script>
   <script defer src="assets/academic-glass.js"></script>
   <title>Longyu Zhou | Academic Homepage</title>
 </head>
@@ -141,14 +141,15 @@
     </div>
   </dialog>
     </section>
-    <section class="reading-section" id="research-heading" aria-label="Publications">
+    <section class="reading-section" id="research-heading" aria-labelledby="selected-publications-title">
       <span id="research" class="section-anchor" aria-hidden="true"></span>
-      <div class="section-line"><h2>Publications</h2><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=Mj6-DqQAAAAJ&amp;hl=en"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewbox="0 0 24 24" fill="currentColor">
+      <div class="section-line"><h2 id="selected-publications-title">Selected Publications</h2><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=Mj6-DqQAAAAJ&amp;hl=en"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewbox="0 0 24 24" fill="currentColor">
                     <path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path>
                     <path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path>
                   </svg>Google Scholar ↗</a></div>
       <ul class="paper-key" aria-label="Publication symbols">
     <li><svg viewbox="0 0 24 24" role="img" aria-label="◆"><path d="M12 3 21 12 12 21 3 12Z" fill="currentColor" stroke="none"></path></svg>Lead paper</li>
+    <li><strong aria-hidden="true">*</strong> Corresponding author</li>
   </ul>
       <div class="tag-filter" id="tagFilter" role="group" aria-label="Filter publications by topic">
       <button type="button" class="tag-btn active" data-tag="all" aria-pressed="true">All</button>
@@ -161,7 +162,11 @@
       <svg class="paper-resource-icons" width="0" height="0" aria-hidden="true">
   <symbol id="resource-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6 M8 13h8 M8 17h5"/></symbol>
 </svg>
-      <table id="publications" class="publications-table" aria-label="Selected publications"><tbody>
+      <div id="publications">
+        <section class="publication-group" id="journal-publications" aria-labelledby="journal-publications-title" data-publication-kind="journal" data-publication-limit="5">
+          <h3 id="journal-publications-title">Journal Publications</h3>
+          <table id="journal-publications-list" class="publications-table" aria-labelledby="journal-publications-title">
+            <tbody>
         <tr data-tags="twins,uav">
           <td class="paper-media"><button class="zoom-figure" type="button" aria-label="Enlarge the framework figure for HoloTwin: Multi-Scale Digital Twins Cooperation for Low-Altitude UAV Networks"><img src="assets/papers/holotwin-framework.webp" alt="" width="1381" height="932" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></button></td>
           <td>
@@ -180,6 +185,17 @@
             <div class="publication-authors-shell"><span class="publication-authors"><strong class="profile-author"><img src="assets/homepage/portrait.png?v=20261213-portrait" width="15" height="15" alt="">Longyu Zhou</strong>, Supeng Leng, Tony Q. S. Quek</span></div>
             <a href="https://doi.org/10.1109/TMC.2025.3567284" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
             <p>Combines edge-based resource scheduling and path planning to coordinate UAVs in real-time industrial logistics.</p>
+          </td>
+        </tr>
+        <tr data-tags="twins,uav">
+          <td class="paper-media"><button class="zoom-figure" type="button" aria-label="Enlarge the framework figure for Digital Twins for Low-Altitude UAV Networks—Cooperation and Learning"><img src="assets/papers/digital-twins-cooperation-learning-framework.webp" alt="" width="1393" height="932" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></button></td>
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/TMC.2025.3626747"><papertitle>Digital Twins for Low-Altitude UAV Networks—Cooperation and Learning</papertitle></a>
+            <span class="venue-badge">IEEE Transactions on Mobile Computing · 2026</span>
+            <span class="citation-badge" title="Clarivate Essential Science Indicators"><span aria-hidden="true">🏆</span> Highly Cited Paper</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong class="profile-author"><img src="assets/homepage/portrait.png?v=20261213-portrait" width="15" height="15" alt="">Longyu Zhou</strong>, Supeng Leng, Yuchen Liu, Zehui Xiong, Tony Q. S. Quek</span></div>
+            <a href="https://doi.org/10.1109/TMC.2025.3626747" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+            <p>Pairs UAV groups with parcel clusters using graph matching and optimizes delivery paths through cooperative learning.</p>
           </td>
         </tr>
         <tr class="publication-featured" data-tags="twins,uav">
@@ -211,16 +227,6 @@
             <div class="publication-authors-shell"><span class="publication-authors"><strong class="profile-author"><img src="assets/homepage/portrait.png?v=20261213-portrait" width="15" height="15" alt="">Longyu Zhou</strong>, Mao V. Ngo, Binbin Chen, Tony Q. S. Quek</span></div>
             <a href="https://doi.org/10.1109/MCOM.001.2400295" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
             <p>Uses a digital twin of Open RAN to test network measurements and control decisions in a virtual environment.</p>
-          </td>
-        </tr>
-        <tr data-tags="twins,uav">
-          <td class="paper-media"><button class="zoom-figure" type="button" aria-label="Enlarge the research figure for HaDT: Hardening Digital Twins for UAVs-Based Industrial Logistics Distribution Systems"><img src="assets/papers/hadt-research-figure.webp" alt="" width="1532" height="744" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></button></td>
-          <td>
-            <a class="paper-title" href="https://doi.org/10.1109/INFOCOM55648.2025.11044738"><papertitle>HaDT: Hardening Digital Twins for UAVs-Based Industrial Logistics Distribution Systems</papertitle></a>
-            <span class="venue-badge">IEEE INFOCOM · 2025</span>
-            <div class="publication-authors-shell"><span class="publication-authors"><strong class="profile-author"><img src="assets/homepage/portrait.png?v=20261213-portrait" width="15" height="15" alt="">Longyu Zhou</strong>, Supeng Leng, Tony Q. S. Quek</span></div>
-            <a href="https://doi.org/10.1109/INFOCOM55648.2025.11044738" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
-            <p>Combines edge-based resource scheduling and path planning for cooperative UAV logistics.</p>
           </td>
         </tr>
         <tr data-tags="agents,uav">
@@ -264,8 +270,149 @@
             <p>Uses tiered digital twins to support cooperative, real-time target tracking.</p>
           </td>
         </tr>
-        <tr class="publication-toggle-row" id="publicationToggleRow" hidden><td><button class="publication-list-toggle" id="publicationToggle" type="button" aria-expanded="false"></button></td></tr>
-      </tbody></table>
+        <tr class="publication-citation" data-tags="twins,uav">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/TCOMM.2025.3621045"><papertitle>Cooperative Digital Twin-Enhanced UAV Topology Optimization for Multi-Target Tracking</papertitle></a>
+            <span class="venue-badge">IEEE Transactions on Communications · 2025</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Zehui Xiong, Dusit Niyato, Zhu Han, Tony Q. S. Quek</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="uav">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/TMC.2022.3193499"><papertitle>Integrated Sensing and Communication in UAV Swarms for Cooperative Multiple Targets Tracking</papertitle></a>
+            <span class="venue-badge">IEEE Transactions on Mobile Computing · 2023</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Qing Wang, Qiang Liu</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="ran">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/MCOM.001.2400729"><papertitle>Integrating Foundation Models with Open RAN for Robots-Based Mobile Scenarios</papertitle></a>
+            <span class="venue-badge">IEEE Communications Magazine · 2025</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Wenjiao Feng, Zonghang Li, Supeng Leng, Mohsen Guizani, Tony Q. S. Quek</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="twins,uav">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/MCOM.001.2400207"><papertitle>Cooperative Digital Twins for UAV-Based Scenarios</papertitle></a>
+            <span class="venue-badge">IEEE Communications Magazine · 2025</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Qing Wang, Tony Q.S. Quek, Mohsen Guizani</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="uav">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/JIOT.2021.3085673"><papertitle>Intelligent UAV Swarm Cooperation for Multiple Targets Tracking</papertitle></a>
+            <span class="venue-badge">IEEE Internet of Things Journal · 2022</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Qiang Liu, Qing Wang</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/JIOT.2021.3125530"><papertitle>Intelligent Sensing Scheduling for Mobile Target Tracking Wireless Sensor Networks</papertitle></a>
+            <span class="venue-badge">IEEE Internet of Things Journal · 2022</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Qiang Liu, Haoye Chai, Jihua Zhou</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="ran">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1007/s11432-025-5012-4"><papertitle>FreeSat: Enabling User-Centric Multi-Satellite Cooperative Networks via AI-RAN</papertitle></a>
+            <span class="venue-badge">Science China Information Sciences · 2026</span>
+            <div class="publication-authors-shell"><span class="publication-authors">Shengyu Zhang, <strong>Longyu Zhou<span aria-label=" (corresponding author)">*</span></strong>, Feng Wang, Supeng Leng, Zan Li, Tony Q. S. Quek</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/JIOT.2026.3729702"><papertitle>AF-DWA: Adaptive Formation Control for Coordinated Multi-UGV Systems</papertitle></a>
+            <span class="venue-badge">IEEE Internet of Things Journal · 2026</span>
+            <div class="publication-authors-shell"><span class="publication-authors">Wenjie Huang, Jinhua Xiao, <strong>Longyu Zhou<span aria-label=" (corresponding author)">*</span></strong>, Geyong Min, Weizheng Wang, Tony Q. S. Quek</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="ran,uav">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/MIOT.2025.3644407"><papertitle>Multi-Sized AI Models Assisted Low-Altitude UAV Delivery With RAN Optimization</papertitle></a>
+            <span class="venue-badge">IEEE Internet of Things Magazine · 2026</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Zonghang Li, Tianhao Liang, Tony Q. S. Quek</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="">
+          <td>
+            <a class="paper-title" href="https://www.researchgate.net/publication/402468706_Energy_efficiency_priority_IoT_task_collaborative_migration_strategy"><papertitle>Energy Efficiency Priority IoT Task Collaborative Migration Strategy</papertitle></a>
+            <span class="venue-badge">Chinese Journal on Internet of Things · 2019</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Ning Yang, Guanhua Qiao, Ke Zhang, Qilin Zheng</span></div>
+          </td>
+        </tr>
+            </tbody>
+          </table>
+          <button class="publication-group-toggle" type="button" aria-expanded="false" aria-controls="journal-publications-list" hidden>Show journal publications</button>
+        </section>
+        <section class="publication-group" id="conference-publications" aria-labelledby="conference-publications-title" data-publication-kind="conference" data-publication-limit="3">
+          <h3 id="conference-publications-title">Conference Publications</h3>
+          <table id="conference-publications-list" class="publications-table" aria-labelledby="conference-publications-title">
+            <tbody>
+        <tr data-tags="twins,uav">
+          <td class="paper-media"><button class="zoom-figure" type="button" aria-label="Enlarge the research figure for HaDT: Hardening Digital Twins for UAVs-Based Industrial Logistics Distribution Systems"><img src="assets/papers/hadt-research-figure.webp" alt="" width="1532" height="744" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></button></td>
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/INFOCOM55648.2025.11044738"><papertitle>HaDT: Hardening Digital Twins for UAVs-Based Industrial Logistics Distribution Systems</papertitle></a>
+            <span class="venue-badge">IEEE INFOCOM · 2025</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong class="profile-author"><img src="assets/homepage/portrait.png?v=20261213-portrait" width="15" height="15" alt="">Longyu Zhou</strong>, Supeng Leng, Tony Q. S. Quek</span></div>
+            <a href="https://doi.org/10.1109/INFOCOM55648.2025.11044738" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+            <p>Combines edge-based resource scheduling and path planning for cooperative UAV logistics.</p>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="twins,ran">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/INFOCOMWKSHPS65812.2025.11152784"><papertitle>RANMirror: Digital Twins-Empowered Open RAN for 5G Application Scenarios</papertitle></a>
+            <span class="venue-badge">IEEE INFOCOM Workshops · 2025</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Tony Q.S. Quek</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="twins,uav">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/IWCMC65282.2025.11059545"><papertitle>TopoDT: Digital Twin-Assisted UAV Topology Optimization for Targets Tracking</papertitle></a>
+            <span class="venue-badge">IEEE IWCMC · 2025 · Best Paper Award</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Zonghang Li, Tony Q.S. Quek</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="uav">
+          <td>
+            <papertitle>DUAL: Federated Large AI Model Enhanced Logistics Distributions for Low-Altitude UAVs</papertitle>
+            <span class="venue-badge">IEEE/CIC ICCC · 2026 · Publication details from CV</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Tianhao Liang, W. Yuan, Tony Q. S. Quek</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="uav">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/GLOBECOM54140.2023.10437396"><papertitle>Graph Learning Enhanced UAV Swarms Based Multiple Targets Tracking</papertitle></a>
+            <span class="venue-badge">IEEE GLOBECOM · 2023</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Zonghang Li, Hongyang Du, Dusit Niyato</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1109/ICCT50939.2020.9295877"><papertitle>Deep Learning Based Sensing Resource Allocation for Mobile Target Tracking</papertitle></a>
+            <span class="venue-badge">IEEE ICCT · 2020 · Best Paper Award</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Qiang Liu, Fan Wu, Yunkai Wei</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1007/978-3-030-22971-9_19"><papertitle>Multitasks Scheduling in Delay-Bounded Mobile Edge Computing</papertitle></a>
+            <span class="venue-badge">Artificial Intelligence for Communications and Networks · 2019 · Conference proceedings</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Supeng Leng, Ning Yang, Ke Zhang</span></div>
+          </td>
+        </tr>
+        <tr class="publication-citation" data-tags="">
+          <td>
+            <a class="paper-title" href="https://doi.org/10.1007/978-3-030-24271-8_17"><papertitle>Positioning Improvement Algorithm Based on LoRa Wireless Networks</papertitle></a>
+            <span class="venue-badge">Artificial Intelligence and Security · 2019 · Conference proceedings</span>
+            <div class="publication-authors-shell"><span class="publication-authors"><strong>Longyu Zhou</strong>, Ning Yang, Ke Zhang</span></div>
+          </td>
+        </tr>
+            </tbody>
+          </table>
+          <button class="publication-group-toggle" type="button" aria-expanded="false" aria-controls="conference-publications-list" hidden>Show conference publications</button>
+        </section>
+      </div>
+      <p id="paper-no-results" hidden>No publications match this topic.</p>
       <a class="section-link" href="publications/index.html">Publication archive ↗</a>
     </section>
     <section id="experience" class="page-section experience-section" aria-labelledby="experience-title">
