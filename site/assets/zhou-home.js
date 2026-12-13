@@ -19,32 +19,67 @@
 })();
 
 (() => {
-  const rows = [...document.querySelectorAll('#publications tr[data-tags]')];
+  const groups = [...document.querySelectorAll('[data-publication-kind]')].map(section => ({
+    section,
+    rows: [...section.querySelectorAll('tr[data-tags]')],
+    button: section.querySelector('.publication-group-toggle'),
+    toggleRow: null,
+    limit: Number(section.dataset.publicationLimit),
+    kind: section.dataset.publicationKind,
+    expanded: false,
+  }));
+  const previousTable = document.querySelector('table#publications');
+  if (previousTable) {
+    groups.push({
+      section: previousTable,
+      rows: [...previousTable.querySelectorAll('tr[data-tags]')],
+      button: document.getElementById('publicationToggle'),
+      toggleRow: document.getElementById('publicationToggleRow'),
+      limit: 5,
+      kind: '',
+      expanded: false,
+    });
+  }
+  if (!groups.length) return;
+
+  const rows = groups.flatMap(group => group.rows);
   const filters = [...document.querySelectorAll('#tagFilter button')];
-  const toggleRow = document.getElementById('publicationToggleRow');
-  const toggle = document.getElementById('publicationToggle');
   const status = document.getElementById('paper-status');
-  const limit = 5;
+  const empty = document.getElementById('paper-no-results');
   let tag = 'all';
-  let expanded = false;
 
   function matches(row, topic) {
     return topic === 'all' || row.dataset.tags.split(',').includes(topic);
   }
 
   function render() {
-    const matching = rows.filter(row => matches(row, tag));
-    const visible = expanded ? matching : matching.slice(0, limit);
-    for (const row of rows) row.hidden = !visible.includes(row);
+    let total = 0;
+    let shown = 0;
+    for (const group of groups) {
+      const matching = group.rows.filter(row => matches(row, tag));
+      const visible = new Set(group.expanded ? matching : matching.slice(0, group.limit));
+      for (const row of group.rows) row.hidden = !visible.has(row);
+
+      group.section.hidden = matching.length === 0;
+      const hideToggle = matching.length <= group.limit;
+      group.button.hidden = hideToggle;
+      if (group.toggleRow) group.toggleRow.hidden = hideToggle;
+      const groupLabel = group.kind ? group.kind + ' publications' : 'publications';
+      group.button.setAttribute('aria-expanded', String(group.expanded));
+      group.button.textContent = group.expanded
+        ? 'Show fewer ' + groupLabel
+        : 'Show all ' + matching.length + ' ' + groupLabel;
+      total += matching.length;
+      shown += visible.size;
+    }
+
     for (const filter of filters) {
       const active = filter.dataset.tag === tag;
       filter.classList.toggle('active', active);
       filter.setAttribute('aria-pressed', String(active));
     }
-    toggleRow.hidden = matching.length <= limit;
-    toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? 'Show fewer publications' : `Show all ${matching.length} publications`;
-    status.textContent = `Showing ${visible.length} of ${matching.length} publications.`;
+    if (empty) empty.hidden = total !== 0;
+    status.textContent = `Showing ${shown} of ${total} publications.`;
   }
 
   for (const filter of filters) {
@@ -54,16 +89,18 @@
     filter.append(count);
     filter.addEventListener('click', () => {
       tag = filter.dataset.tag;
-      expanded = false;
+      for (const group of groups) group.expanded = false;
       render();
     });
   }
 
-  toggle.addEventListener('click', () => {
-    expanded = !expanded;
-    render();
-    if (!expanded) toggle.scrollIntoView({ block: 'nearest' });
-  });
+  for (const group of groups) {
+    group.button.addEventListener('click', () => {
+      group.expanded = !group.expanded;
+      render();
+      if (!group.expanded) group.button.scrollIntoView({ block: 'nearest' });
+    });
+  }
   render();
 })();
 

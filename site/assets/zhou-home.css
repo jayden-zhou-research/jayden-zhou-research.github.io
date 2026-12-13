@@ -159,3 +159,44 @@ body #backToTop { cursor: pointer; }
     text-align: left;
   }
 }
+
+
+.publication-group {
+  margin-top: 24px;
+  scroll-margin-top: 105px;
+}
+
+.publication-group + .publication-group { margin-top: 34px; }
+
+#publications .publication-group > h3 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font: 600 21px/1.35 var(--site-font);
+  letter-spacing: -.025em;
+}
+
+#publications .publications-table {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+#publications tr.publication-citation[data-tags] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding-block: 10px;
+}
+
+#publications .publication-citation .publication-authors-shell { margin: 3px 0 0; }
+
+.publication-group-toggle {
+  display: block;
+  width: fit-content;
+  margin: 14px 0 0;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--glass);
+  color: var(--ink);
+  font: 500 14px/1.5 var(--site-font);
+}
