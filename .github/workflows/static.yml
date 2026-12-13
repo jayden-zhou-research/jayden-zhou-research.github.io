@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - jayden-zhou-research-github-pages.zip
+      - 'site/**'
       - .github/workflows/static.yml
   workflow_dispatch:
 permissions:
@@ -20,21 +20,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out the archive
+      - name: Check out website source
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Unpack and verify the site
+      - name: Verify the site
         run: |
-          unzip -q jayden-zhou-research-github-pages.zip -d _site
-          test -f _site/index.html
-          test -f _site/legacy-home.html
-          test -f _site/publications/index.html
-          test -f _site/tutorials/index.html
+          test -f site/index.html
+          test -f site/legacy-home.html
+          test -f site/publications/index.html
+          test -f site/tutorials/index.html
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
