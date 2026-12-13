@@ -1,0 +1,97 @@
+/* Content-specific additions to Rongsheng Wang's academic homepage template. */
+[hidden], #publications tr[hidden] { display: none !important; }
+
+.screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section-anchor { display: block; scroll-margin-top: 105px; }
+body .section-link { display: inline-block; margin-top: 14px; font-size: 14px; }
+.paper-resource-icons { position: absolute; }
+
+body .profile-meta .profile-badge {
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #1550b8;
+  color: #fff;
+  font: 11px/20px var(--site-font);
+}
+body .profile-meta .profile-badge:hover { color: #fff; text-decoration: none; }
+.profile-badge span { padding-inline: 6px; }
+.scholar-badge span + span { background: #0875e1; }
+body .profile-meta .code-badge { background: #c84409; }
+.code-badge span + span { background: #b6420d; }
+
+#publications .paper-label {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  aspect-ratio: 1.55;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--highlight);
+  color: var(--ink);
+  box-sizing: border-box;
+  line-height: 1.25;
+  text-align: center;
+}
+#publications .paper-label span {
+  color: var(--secondary);
+  font-size: 11px;
+}
+#publications .venue-badge { white-space: normal; }
+#publications .paper-title { text-decoration-thickness: 1px; }
+
+#experience .institution-mark {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--highlight);
+  color: var(--accent);
+  font: 600 10px/1 var(--site-font);
+}
+
+#project-list small { line-height: 1.5; }
+body .mountain-actions { margin-top: 24px; }
+body #backToTop { cursor: pointer; }
+
+@media (max-width: 560px) {
+  #publications .paper-media { min-width: min(150px, 100%) !important; }
+}
+
+@media (max-width: 700px) {
+  .profile {
+    display: grid;
+    grid-template-columns: clamp(98px, 32%, 212px) minmax(0, 1fr);
+    gap: clamp(12px, 4vw, 26px);
+    max-width: 800px !important;
+  }
+
+  .profile aside { margin: 0; }
+  .profile .biography { display: block; }
+  .profile-names { justify-content: flex-start; margin-bottom: 2px; }
+  .biography h1 { font-size: clamp(22px, 5vw, 34px); }
+  .portrait-frame > img { width: 100%; height: auto; aspect-ratio: auto; }
+  .profile-meta .metrics { gap: 4px; }
+}
+
+@media (max-width: 540px) {
+  .portrait-dock { flex-wrap: wrap; }
+  body .portrait-dock a { flex: 0 0 33.333%; min-height: 36px; }
+  #intro-play { justify-content: center; }
+  #intro-play .intro-line, #intro-play time { display: none; }
+  body .biography p { font-size: 15px; }
+}
+
+@media (max-width: 540px) {
+  #about .profile-meta > a { font-size: 12px; }
+  #about .profile-meta a.profile-badge[href] { color: #fff; text-decoration: none; }
+}
