@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zhou Longyu's Personal Homepage</title>
+    <style>
+        body {
+            background-color: #ffffff;
+            font-family: Arial, sans-serif;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        } 
+        .photo-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .photo-container img {
+            border-radius: 10px;
+            width: 150px;
+            height: auto;
+            margin-right: 20px;
+        }
+        .personal-info ul {
+            list-style: none;
+            padding: 0;
+        }
+        .personal-info li {
+            margin-bottom: 10px;
+        }
+        .about-me, .news-section {
+            margin-bottom: 30px;
+        }
+        .news-item {
+            margin-bottom: 20px;
+        }
+        .year {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .text::before {
+            content: "➜ ";
+            color: #0366d6;
+        }
+        a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        footer {
+      background: #333;
+      color: #777;
+     font-size: 0.9em;
+      text-align: center;
+    margin-top: 30px;
+      padding: 10px;
+    }
+        .highlight {
+            font-size: 18px;
+            color: red; /* 红色文字 */
+            font-weight: bold; /* 加粗 */
+        }
+        .image-container {
+            margin-bottom: 20px; /* 图片与描述之间的间距 */
+        }
+
+        .image-container img {
+            width: 400px; /* 图片宽度 */
+            height: auto; /* 图片自适应高度 */
+        }
+        /* News Section - Fixed Height with Scroll */
+.news-container {
+    max-height: 400px; /* 设置最大高度 */
+    overflow-y: auto; /* 超出部分显示滚动条 */
+    transition: max-height 0.3s ease; /* 添加过渡动画 */
+}
+
+/* 隐藏或显示 News 内容 */
+.news-container.collapsed {
+    max-height: 10;
+    overflow: hidden;
+}
+
+        
+.toggle-button {
+    background-color: #0366d6;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.toggle-button:hover {
+    background-color: #0352b2;
+}
+    footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9em;
+    color: #777;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    color: #333;
+    text-decoration: none;
+}
+
+.social-link img {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+}
+
+.social-link:hover {
+    color: #0366d6;
+}
+         .publications-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+    /* 固定高度的容器，并启用垂直滚动 */
+    .publications-list {
+      max-height: 600px;       /* 根据需要调整高度 */
+      overflow-y: auto;        /* 垂直滚动 */
+      padding-right: 10px;     /* 预留滚动条空间 */
+      border: 1px solid #ddd;  /* 可选：添加边框 */
+      border-radius: 4px;
+      background-color: #fff;
+    }
+    /* 每个 publication-item 与之前设计一致 */
+    .publication-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    .publication-item:last-child {
+      border-bottom: none;
+    }
+    .image-container {
+      position: relative;
+      margin-right: 20px;
+    }
+    .image-container img {
+      display: block;
+      max-width: 220px;
+      height: auto;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .conference-label {
+      position: absolute;
+      top: -10px;
+      left: 0;
+      background-color: #9b51e0;
+      color: #fff;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 14px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .publication-content {
+      flex: 1;
+    }
+    .publication-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+    .publication-authors, .publication-venue {
+      margin: 0.5rem 0;
+      color: #555;
+    }
+    .publication-venue {
+      font-style: italic;
+      color: #777;
+    }
+    .links {
+      margin-top: 1rem;
+    }
+    .links button {
+      cursor: pointer;
+      margin-right: 8px;
+      padding: 6px 12px;
+      font-size: 14px;
+      background-color: #fff;
+      color: #333;
+      border: 1px solid #333;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+    .links button:hover {
+      background-color: #333;
+      color: #fff;
+    }
+    /* 移动端适配：小屏幕下让图片换到文字上面 */
+    @media (max-width: 600px) {
+      .publication-item {
+        flex-direction: column;
+        align-items: center;
+      }
+      .image-container {
+        margin-right: 0;
+        margin-bottom: 1rem;
+      }
+      .conference-label {
+        left: 10px;
+        top: 10px;
+      }
+      .image-container img {
+        max-width: 80%;
+      }
+      .publication-content {
+        text-align: center;
+      }
+
+    </style>
+</head>
+<body>
+
+    
+
+    <div class="container">
+        <div class="photo-container">
+            <img src="zly.png" alt="Your Photo">
+            <div class="personal-info">
+                <ul>
+                    <li><strong>Education:</strong> Ph.D. at UESTC</li>
+                    <li><strong>Organization:</strong> SUTD</li>
+                    <li><strong>Position:</strong>  Research Fellow at SUTD </li>
+                    <li><strong>Contact:</strong> zhoulyfuture@outlook.com</li>
+                    <li><strong>Research interests:</strong> Digital Twins, Large AI model, AI-RAN, and Low-Altitude Economy</li>
+                    <li><a href="./publications/index.html">Publications</a></li>
+                    <li><a href="./tutorials/index.html">Tutorial</a></li>
+                    <li><a href="./index.html">Current homepage</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="news-container collapsed" id="newsContainer">
+    <!-- News items here -->
+</div>
+
+
+        <div class="about-me">
+            <h2>About Me</h2>
+            <p>
+                Welcome! I am Longyu Zhou. Currently, I am working as a Research Fellow in 
+                <a href="https://istd.sutd.edu.sg/">Information Systems Technology and Design</a>,
+                collaborating with <a href="https://people.sutd.edu.sg/~tonyquek/">Prof. Tony Quek</a>, at 
+                <a href="https://sutd.edu.sg/">SUTD</a>, Singapore.
+            </p>
+            <p>
+                I obtained a Ph.D. degree from the <a href="https://www.sice.uestc.edu.cn/">School of Information and Communication Engineering</a> at 
+                <a href="https://en.uestc.edu.cn/">UESTC</a> (2019-2023). During my Ph.D., I was a visiting student at the 
+                <a href="https://www.tudelft.nl/en/">Embedded Systems Group</a> (supervised by <a href="https://www.st.ewi.tudelft.nl/qing/">Prof. Qing Wang</a>) at 
+                <a href="https://www.tudelft.nl/en/">TU Delft</a>, the Netherlands (2022-2023). Before that, I enjoyed my Master's journey at UESTC (2018-2019), and my Bachelor's degree has been gotten at <a href="https://en.wikipedia.org/wiki/Chongqing_University_of_Posts_and_Telecommunications">Chongqing University of Post and Telecommunications</a> (2014-2018).
+            </p>
+            <p>
+                My research focuses on Digital Twin and 6G applications in UAV-based scenarios, optimizing Artificial Intelligence algorithms such as deep learning, federated learning, and deep reinforcement learning. I have published high-quality papers (such as IEEE TMC, IEEE TWC, and IEEE INFOCOM) and received best paper awards from several high-quality international conferences. Find more on my <a href="./publications/index.html">research page</a> and <a href="./tutorials/index.html">tutorials</a>.
+            </p>
+        </div>
+
+        
+        
+   
+        <div class="news-section">  
+            <h2>News </h2>
+            <div class="news-container" id="newsContainer">
+            <div class="news-item">
+                <div class="year">2026</div>
+                <br><br>
+               <div class="text"> Glad to join the Editorial Board of IEEE Network Magazine as an Associate Editor.  </div>
+                <br><br>
+               <div class="text"> Happy to join the Editorial Board of IEEE Wireless Communications Letters as an Associate Editor.  </div>
+               <br><br>
+               <div class="text"> 04/2026: Involved to organize a <a href="https://www.sigmobile.org/mobicom/2026/workshop_program.html">DTwin workshop at ACM Mobicom</a> as a TPC chair, Please consider submitting your draft(s) before deadline.</a>  </div>
+               <br><br>
+                <div class="text"> 03/2026: Our paper, <a href="https://ieeexplore.ieee.org/document/11457397">Double-Scaled LLM for Agentic Robots</a> has been accepted to IEEE Communications Magazine.</a>  </div>
+                <div class="year">2025</div>
+                <br><br>
+               <div class="text"> 12/2025: Honor to win the <span style="color: red">Best Paper Award </span> at <a href="https://commantel.net/2025/">IEEE ComManTel Conference</a>  </div>
+                <br><br>
+               <div class="text"> 12/2025: Honor to win the <span style="color: red">Doctoral Dissertation Incentive Program </span> of China Institute of Communications (CIC) </div>
+                <br><br>
+               <div class="text"> 11/2025: Honor to be invited as one TPC member for two symposias (<a href="https://icc2026.ieee-icc.org/sites/icc2026.ieee-icc.org/files/ICC%202026%20CFP_Wireless%20Communications%20Symposium.pdf">Wireless Communications</a> and <a href="https://icc2026.ieee-icc.org/sites/icc2026.ieee-icc.org/files/ICC%202026%20CFP_SAC_Machine%20Learning%20for%20Communications%20and%20Networking.pdf">Machine Learning for Communications and Networking</a>) in IEEE ICC'26. </div>
+                <br><br>
+               <div class="text"> 11/2025: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/11222954">DT for Low-Altitude Economy</a>, has been accepted to IEEE Transactions on Mobile Computing (CCF-A and JCR-1) </div>
+                <br><br>
+               <div class="text"> 10/2025: Our paper, <a href="https://ieeexplore.ieee.org/document/11206562">DT for Resource Orchestration in O-RAN</a>, has been accepted to IEEE Transactions on Mobile Computing (CCF-A and JCR-1) </div>
+                <br><br>
+               <div class="text"> 10/2025: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/11208654">LST-DT</a>, has been accepted to IEEE Transactions on Cognitive Communications and Networking (JCR-1)  </div>
+                <br><br>
+               <div class="text"> 10/2025: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/11202493">Cooperative DT for Topology Optimization</a>, has been accepted to IEEE Transactions on Communications (JCR-1) </div>
+                <br><br>
+               <div class="text"> 09/2025: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/11152707">FMs for O-RAN</a>, has been accepted to IEEE Communications Magazine (JCR-1)  </div>
+                <br><br>
+               <div class="text"> 08/2025: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/11103466">DTs Meet Open RAN</a>, has been accepted to IEEE Communications Magazine (JCR-1) </div>
+                <br><br>
+               <div class="text"> 08/2025: Invited to serve as <a href="https://iccc2025.ieee-iccc.org/">IEEE/CIC ICCC</a> Session Chair (Data Science Systems) </div>
+                 <br><br>
+               <div class="text"> 05/2025: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/2347">TopoDT</a>, has won <span style="color: red"> the Best Paper Award</span> at <a href="https://iwcmc.net/2025/index.php">IEEE IWCMC'25</a>. (Flagship conference) </div>
+                 <br><br>
+               <div class="text"> 05/2025: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/10989527">VerDT</a> has been accepted to IEEE TMC. (CCF-A and JCR Q1) </div>
+                 <br><br>
+               <div class="text"> 04/2025: Honored to win <span style="color: red">the Young Scientist Award</span> at <a href="https://www.icccs.org/">IEEE ICCCS</a> (Top-2).</div>
+                 <br><br>
+               <div class="text"> 04/2025: Our paper (The first author), Digital Twins Meet Open RAN: Case Studies, Implementation, and Opportunities, has been accepted to IEEE Communications Magazine (JCR-1). </div>
+                <br><br>
+               <div class="text"> 04/2025: Our paper submitted to <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=5971803">Tsinghua Science and Technology Journal</a> (JCR-1) has been accepted.</div>
+                <br><br>
+               <div class="text"> 04/2025: Three conference papers submitted to <a href="https://infocom2025.ieee-infocom.org/authors/call-demos-and-posters">IEEE INFOCOM Poster</a> (The first author), <a href="https://iwcmc.net/2025/index.php">IEEE IWCMC</a> (The first author), and <a href="https://www.icccs.org/">IEEE ICCCS</a>, have been accepted. </div>
+                 <br><br>
+               <div class="text"> 04/2025: Involved to organize a digital twins network workshop at IEEE/CIC ICCC as a TPC co-chair, Please consider submitting your draft(s) via <a href="https://edas.info/newPaper.php?c=33784&track=131046">Edas</a> before deadline (01/06/2025).</div>
+                 <br><br>
+               <div class="text"> 03/2025: Our paper (The first author), <a href="https://ieeexplore.ieee.org/abstract/document/10944292">GenAI for MTT</a>, has been accepted to IEEE Vehicular Technology Magazine.</div>
+               <br><br>    <div class="text"> 02/2025: Invited to serve the <a href="https://wfiot2025.iot.ieee.org/">IEEE WF-IoT 2025</a>, Digital Twin and IoT application workshop as a TPC member.</div>
+            </div>
+
+            <div class="news-item">
+       <br><br> 
+      <div class="year">2024</div>
+   <br><br>   <div class="text"> 12/2024: Our paper (The first author), 
+        <a href="https://infocom2025.ieee-infocom.org/" target="_self">HaDT</a> has been accepted to IEEE INFOCOM'25 (<a href="https://www.ccf.org.cn/Academic_Evaluation/CN/" target="_self">CCF-A</a>  with an 18.6% acceptance rate)! </div>
+        <br><br>
+      <div class="text"> 11/2024: Invited to serve the 
+        <a href="https://www.eucnc.eu/" target="_self">EuCNC & 6G Summit</a> 
+        as a TPC member for the 
+        <a href="https://www.eucnc.eu/programme/tracks/#phy" target="_self">Physical Layer & Fundamental track.</a> 
+        Welcome to submit your paper(s) via 
+        <a href="http://edas.info/N32479" target="_self">Edas</a> before 30/12/2024! 
+        <img src="boardcast.png" alt="info" loading="lazy" style="display: inline-block; height: 1em; width: 1em; vertical-align: middle; margin-left: 0.3em;">
+ </div>
+     <br><br>
+      <div class="text"> 11/2024: Organize a <a href="https://icc2025.ieee-icc.org/program/workshops" target="_self"> Workshop on Digital Twins over NextG Wireless Networks </a> in IEEE ICC'25 (Flagship conference). Welcome to submit your draft(s) via <a href="http://edas.info/N33202" target="_self"> Edas </a> before 20/01/2025! 
+      </div>
+    <br><br>
+      <div class="text"> 11/2024: Invited to serve the <a href="https://ieeexplore.ieee.org/document/10742566" target="_self"> SAC - MACHINE LEARNING FOR COMMUNICATIONS & NETWORKING at IEEE ICC'25 (Flagship conference) </a> as a TPC member. 
+      </div>
+     <br><br>
+      <div class="text"> 10/2024: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/10742566" target="_self"> Cooperative Digital Twins for UAV Scenarios </a>, has been accepted to IEEE Communications Magazine. (JCR Q1)
+      </div>
+     <br><br>
+      <div class="text"> 10/2024: Successfully held a tutorial to present our state-of-the-art investigations about Digital Twins and NTN Networks at <a href="https://icct2024.com/" target="_self"> the 2024 IEEE ICCT Conference </a>. 
+      </div>
+     <br><br>
+      <div class="text"> 08/2024: Invited to serve <a href="https://events.vtsociety.org/vtc2025-spring/" target="_self"> the IEEE VTC-Spring 2025 </a> as a TPC member.</div>
+     <br><br>
+      <div class="text"> 07/2024: Our paper (The first author),  <a href="https://ieeexplore.ieee.org/document/10599142" target="_self"> Hierarchical Digital Twins </a>, has been accepted to IEEE IOT-J. (JCR Q1) </div>
+                <br><br>
+      <div class="text"> 06/2024: Honored to obtain <span style="color: red">the Best Ph.D. Thesis Award</span> at UESTC (Top 2).</div>
+    <br><br>
+      <div class="text"> 05/2024: Invited to serve <a href="https://globecom2024.ieee-globecom.org/" target="_self"> SAC - Big Data at the IEEE Globecom </a>  as a TPC member.</div>
+    <br><br>
+      <div class="text"> 03/2024: Invited to serve the IEEE ICCCN as a TPC member. </div>
+   <br><br>
+      <div class="text"> 01/2024: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/10437396" target="_self"> Graph Learning Enhanced UAV Swarms for MTT</a>, has been accepted to IEEE Globecom. (Flagship conference) </div>  
+    </div>
+<br><br>
+    <div class="news-item">
+ <br><br>     <div class="year">2023</div>
+<br><br>      <div class="text"> 08/2023: Invited to serve IEEE ICCC as a TPC member.</div>
+<br><br>      <div class="text"> 07/2023: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/10329973" target="_self"> Federated Digital Twins</a>, has been accepted to IEEE TMC. (CCF-A and JCR Q1) </div>
+   <br><br>    <div class="text"> 05/2023: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/10246153" target="_self">  Tiered Digital Twins</a>, has been accepted to IEEE TWC. (CCF-B and JCR Q1)</div>
+ <br><br>    
+    </div>
+    <div class="news-item">
+<br><br>      <div class="year">2022</div>
+<br><br>      <div class="text"> 10/2022: Honored to obtain <span style="color: red">the Best Paper Award</span> at IEEE ICCT (Top 3) (The first author).</div>
+<br><br>      <div class="text"> 08/2022: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/9839387" target="_self">  ISC in UAV Swarms for MTT</a>, has been accepted to IEEE TMC. (CCF-A and JCR Q1)</div>
+<br><br>      <div class="text"> 05/2022: Our paper (The first author), <a href="https://ieeexplore.ieee.org/document/9446301" target="_self">  Intelligent UAV Swarm Cooperation</a>, has been accepted to IEEE IOT-J. (JCR Q1)</div>
+    </div>
+  </div>
+        </div>
+        </div>
+     </div>
+
+
+
+
+
+
+ 
+    
+ <div class="publications-container">
+    <h1>Main Publications (Selected)</h1>
+    <!-- 固定高度的滚动容器 -->
+    <div class="publications-list">
+      <!-- 示例 publication 条目 1 -->
+      <div class="publication-item">
+        <div class="image-container">
+           <img src="vtm.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Cooperative Generative AI for UAV-Based Scenarios: An Intelligent Cooperative Framework</h2>
+          <p class="publication-authors"> <b>Longyu Zhou</b>; Wenjiao Feng; Zihan Chen; Tianchen Ruan; Supeng Leng; Howard H. Yang; Yaru Fu;Tony Q. S. Quek</p>
+          <p class="publication-venue">IEEE Vehicular Technology Magazine, 2025</p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/abstract/document/10944292">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10944292">Full access</a>
+          </div>
+        </div>
+      </div>
+ <!-- 示例 publication 条目 2 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="CM.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Cooperative Digital Twins for UAV-Based Scenarios</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Supeng Leng; Qing Wang; Tony Q.S. Quek; Mohsen Guizani</p>
+          <p class="publication-venue"> IEEE Communications Magazine, 2025</p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/10742566">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10742566">Full access</a>
+          </div>
+        </div>
+      </div>
+
+         <!-- 示例 publication 条目 3 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="Hierarchical-DT.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Hierarchical Digital-Twin-Enhanced Cooperative Sensing for UAV Swarms</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Supeng Leng; Tony Q. S. Quek</p>
+          <p class="publication-venue">IEEE Internet of Things Journal, 2025</p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/10599142">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10599142">Full access</a>
+          </div>
+        </div>
+      </div>
+
+         <!-- 示例 publication 条目 4.1 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="best_disser.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Intelligent Resource Management in Internet of Things for Multiple Targets Tracking</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Supeng Leng</p>
+          <p class="publication-venue"> University of Electronic Science and Technology of China Press, 2024</p>
+          <div class="links">
+            <a href="https://www.lib.uestc.edu.cn/">Citation</a>
+        <a href="https://www.lib.uestc.edu.cn/">Full access</a>
+          </div>
+        </div>
+      </div>
+
+         <!-- 示例 publication 条目 4 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="federated_DT.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">A Federated Digital Twin Framework for UAVs-Based Mobile Scenarios</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Supeng Leng; Qing Wang</p>
+          <p class="publication-venue"> IEEE Transactions on Mobile Computing, 2024</p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/10329973">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10329973">Full access</a>
+          </div>
+        </div>
+      </div>
+
+         <!-- 示例 publication 条目 5 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="tiered_DT.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Tiered Digital Twin-Assisted Cooperative Multiple Targets Tracking</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Supeng Leng; Qing Wang; Yujun Ming; Qiang Liu</p>
+          <p class="publication-venue">IEEE Transactions on Wireless Communications, 2024</p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/10246153">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10246153">Full access</a>
+          </div>
+        </div>
+      </div>
+
+         <!-- 示例 publication 条目 6 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="ISAC.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Integrated Sensing and Communication in UAV Swarms for Cooperative Multiple Targets Tracking</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Supeng Leng; Qing Wang; Qiang Liu</p>
+          <p class="publication-venue"> IEEE Transactions on Mobile Computing , 2023</p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/9839387">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9839387">Full access</a>
+          </div>
+        </div>
+      </div>
+
+         <!-- 示例 publication 条目 7 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="intelligent_UAV.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Intelligent UAV Swarm Cooperation for Multiple Targets Tracking</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Supeng Leng; Qiang Liu; Qing Wang</p>
+          <p class="publication-venue">IEEE Internet of Things Journal, 2022</p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/9446301">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9446301">Full access</a>
+          </div>
+        </div>
+      </div>
+
+         <!-- 示例 publication 条目 8 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="WSNMTT.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Intelligent Sensing Scheduling for Mobile Target Tracking Wireless Sensor Networks</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Supeng Leng; Qiang Liu; Haoye Chai; Jihua Zhou</p>
+          <p class="publication-venue">IEEE Internet of Things Journal, 2022</p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/9601231">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9601231">Full access</a>
+          </div>
+        </div>
+      </div>
+
+     <!-- 示例 publication 条目 9 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="globecom1.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Graph Learning Enhanced UAV Swarms Based Multiple Targets Tracking</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Supeng Leng; Zonghang Li; Hongyang Du; Dusit Niyato</p>
+          <p class="publication-venue">2023 IEEE Global Communications Conference, 2023 </p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/10437396">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10437396">Full access</a>
+          </div>
+        </div>
+      </div>
+
+ <!-- 示例 publication 条目 10 -->
+      <div class="publication-item">
+        <div class="image-container">
+                    <img src="icct1.png" alt="Paper Cover">
+        </div>
+        <div class="publication-content">
+          <h2 class="publication-title">Deep Learning Based Sensing Resource Allocation for Mobile Target Tracking</h2>
+          <p class="publication-authors"><b>Longyu Zhou</b>; Qiang Liu; Fan Wu; Yunkai Wei</p>
+          <p class="publication-venue"> 2020 IEEE 20th International Conference on Communication Technology, 2020 (<span style="color: red">Best Paper Award</span>)  </p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/9295877">Citation</a>
+        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9295877">Full access</a>
+          </div>
+        </div>
+      </div>
+            </div>
+ 
+
+    <footer class="footer">
+        <div class="social-links">
+        <a href="https://scholar.google.com/citations?user=Mj6-DqQAAAAJ&hl=en&oi=ao" target="_blank" class="social-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Scholar_logo.svg" alt="Google Scholar" width="32" height="32">
+            Google Scholar
+        </a>
+        <a href="https://github.com/zhoulongyu" target="_blank" class="social-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="GitHub" width="32" height="32">
+            GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/longyu-zhou-054a6a247/" target="_blank" class="social-link">
+            <img src="https://img.icons8.com/ios-filled/50/null/linkedin-circled--v1.png" alt="LinkedIn" width="32" height="32">
+            LinkedIn
+        </a>
+        
+    </div>
+         <br><br>
+        &copy; 2024 Longyu Zhou. All Rights Reserved.
+  </footer>
+
+ </body> 
+</html>
