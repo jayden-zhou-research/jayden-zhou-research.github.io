@@ -409,7 +409,7 @@ body .mountain-content { isolation: isolate; }
 }
 
 /* The canvas uses the same framing as the river image at every width. */
-:is(.hero-flights, .hero-rain) {
+:is(.hero-flights, .hero-rain, #whale-water[data-river-fish]) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -453,7 +453,7 @@ body .mountain-content { isolation: isolate; }
 .flight-motion:hover { background: #fff; color: #034458; }
 
 @media (max-width: 650px) {
-  :is(.hero-flights, .hero-rain) {
+  :is(.hero-flights, .hero-rain, #whale-water[data-river-fish]) {
     inset: auto auto 0 var(--city-x);
     width: auto;
     height: var(--city-height);
@@ -476,8 +476,10 @@ body .mountain-content { isolation: isolate; }
   color: #16455b;
 }
 
+#whale-water[data-river-fish] { z-index: 0; }
 .hero-rain { z-index: 2; }
 
 @media (max-width: 650px) {
+  #about.profile { padding-bottom: 86px; }
   #about #intro-play { width: calc(100% - 26px); margin-inline: 0 auto; }
 }

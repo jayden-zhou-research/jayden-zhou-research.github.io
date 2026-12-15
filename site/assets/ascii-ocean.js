@@ -1,6 +1,6 @@
 (() => {
   const water = document.getElementById('whale-water');
-  const pen = water.getContext('2d');
+  const pen = water?.getContext('2d');
   if (!pen) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
@@ -40,6 +40,42 @@
     }
     return {length,direction,phase,glyphs,size};
   }
+  // The riverside hero shares a clock with the rain and flight animations.
+  if (water.hasAttribute('data-river-fish')) {
+    const fish = [
+      { ...whale(167, 1, .9), tint: '#d6f0fa', start: .14 },
+      { ...whale(124, -1, 2.7), tint: '#b8e4f7', start: .65 },
+    ];
+    const compact = matchMedia('(max-width: 650px)');
+    pen.textAlign = 'center';
+    pen.textBaseline = 'middle';
+    water.addEventListener('draw-river-fish', event => {
+      const time = event.detail / 1000;
+      pen.clearRect(0, 0, water.width, water.height);
+      pen.shadowColor = '#182d3b86';
+      pen.shadowBlur = 2.5;
+      fish.forEach((swimmer, i) => {
+        const { length, direction, phase, glyphs, size, tint, start } = swimmer;
+        const progress = (time / (i === 0 ? 16 : 21) + start) % 1;
+        const along = direction === 1 ? progress : 1 - progress;
+        const centerX = (compact.matches ? 818 : 752) + along * (compact.matches ? 462 : 570);
+        const depth = compact.matches ? 943 + 34 * i : 850 + 64 * i;
+        const centerY = depth + 13 * Math.sin(time * .92 + phase);
+        const fade = Math.min(1, progress * 9, (1 - progress) * 9);
+        pen.fillStyle = tint;
+        pen.font = '600 ' + size + 'px ui-monospace, Menlo, monospace';
+        for (const part of glyphs) {
+          const tail = (1 - part.u) ** 2;
+          const ripple = length * .093 * tail * Math.sin(time * 3 + part.u * 5 + phase);
+          pen.globalAlpha = Math.min(.91, part.alpha * .77) * fade;
+          pen.fillText(part.letter, centerX + direction * part.x, centerY + part.y * .79 + ripple);
+        }
+      });
+      pen.globalAlpha = 1;
+    });
+    return;
+  }
+
   function resize() {
     w=water.clientWidth; h=water.clientHeight;
     const ratio=Math.min(devicePixelRatio||1,2);

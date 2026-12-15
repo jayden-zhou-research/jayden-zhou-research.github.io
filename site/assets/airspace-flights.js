@@ -5,6 +5,7 @@
   if (!context || !rain) return;
 
   const hero = canvas.closest('#about');
+  const fish = hero.querySelector('[data-river-fish]');
   const control = hero.querySelector('.flight-motion');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const river = new Image();
@@ -164,6 +165,7 @@
     context.clearRect(0, 0, canvas.width, canvas.height);
     drawWater(elapsed);
     drawGlints(elapsed);
+    fish?.dispatchEvent(new CustomEvent('draw-river-fish', { detail: elapsed }));
     rain.clearRect(0, 0, rain.canvas.width, rain.canvas.height);
     if (!motion.matches) drawRain(elapsed);
     for (const route of routes) {
