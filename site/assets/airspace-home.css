@@ -1,6 +1,6 @@
-/* Visual theme for the academic homepage. The hero has its own dark palette. */
+/* Visual theme for the academic homepage and the waterfront hero. */
 :root {
-  --page: #f1f6fa;
+  --page: #e8eef2;
   --surface: #fff;
   --glass: #ffffffa6;
   --ink: #102035;
@@ -11,8 +11,8 @@
   --link-hover: #004a60;
   --accent: #006887;
   --highlight: #e4eef5;
-  --panel: #f8fbfe;
-  --nav-surface: #f8fcfff0;
+  --panel: #f1f6f9;
+  --nav-surface: #eef3f8ef;
   --site-width: 1184px;
   --detail-font: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
@@ -75,15 +75,15 @@ body #about.profile, body #academic-content {
 }
 
 #about.profile {
-  --ink: #f3faff;
-  --secondary: #c7d8e9;
-  --muted: #adc4da;
-  --link: #99edff;
-  --link-hover: #dcfaff;
-  --accent: #98eeff;
-  --line: #9bbde346;
-  --glass: #0b1b31bc;
-  color-scheme: dark;
+  --ink: #102333;
+  --secondary: #24394c;
+  --muted: #3b556a;
+  --link: #104a62;
+  --link-hover: #08354b;
+  --accent: #275a6f;
+  --line: #435e754d;
+  --glass: #e0ebf2d9;
+  color-scheme: light;
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
@@ -95,13 +95,15 @@ body #about.profile, body #academic-content {
   margin-block: 0 16px;
   border: 1px solid var(--line);
   border-radius: 24px;
-  background-color: #0b182b;
-  box-shadow: 0 22px 60px #070d2352;
+  background-color: #b8c7d0;
+  box-shadow: 0 22px 50px #172e4b32;
 }
 
 .hero-atmosphere {
   --beam-x: 72%;
   --beam-y: 68%;
+  --city-x: 50%;
+  --city-y: 63%;
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -109,26 +111,28 @@ body #about.profile, body #academic-content {
   overflow: hidden;
   pointer-events: none;
   background:
-    linear-gradient(90deg, #081222fa 8%, #081222e6 39%, #09132555 77%, #020c1d65),
-    linear-gradient(0deg, #091528f0, transparent 43%),
-    url("airspace-city.webp") center 63% / cover no-repeat,
-    radial-gradient(ellipse at 76% 74%, #16476b, #0b182b 66%);
+    url("airspace-overcast.webp") var(--city-x) var(--city-y) / cover no-repeat,
+    #b8c7d0;
 }
 
 .hero-atmosphere::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(#72cdf314 1px, transparent 1px), linear-gradient(90deg, #72cdf314 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: linear-gradient(110deg, #000c, transparent 55%, #0008);
+  z-index: 1;
+  background-image:
+    linear-gradient(90deg, #d4dfe8dd 3%, #cfdee7ce 38%, #c5d6e0a6 54%, #849ba927 79%, #4f6a811c),
+    linear-gradient(#465b7312 1px, transparent 1px),
+    linear-gradient(90deg, #465b7312 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
 }
 
 .hero-atmosphere::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(470px circle at var(--beam-x) var(--beam-y), #47c4ff1f, transparent 70%);
+  z-index: 2;
+  background: radial-gradient(470px circle at var(--beam-x) var(--beam-y), #dce8f02e, transparent 70%);
 }
 
 #about .biography { display: block; }
@@ -145,7 +149,7 @@ body #about.profile, body #academic-content {
 #about h1 span { color: var(--accent); margin-inline-start: .035em; }
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   #about h1 span {
-    background-image: linear-gradient(112deg, #ecfaff 4%, #8ee9ff 59%, #5aa9fb);
+    background-image: linear-gradient(108deg, #203745 3%, #244f63 55%, #386b7d);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -167,7 +171,7 @@ body #about.profile, body #academic-content {
   border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--ink);
-  background: #0a1c32c9;
+  background: #e9f0f5e6;
   font: 550 14px/1.35 var(--site-font);
   text-decoration: none;
   transition: background .2s, translate .2s;
@@ -175,13 +179,13 @@ body #about.profile, body #academic-content {
 
 #about .hero-actions a.hero-primary {
   border-color: transparent;
-  background: #99ecff;
-  color: #07182a;
-  box-shadow: 0 0 24px #59dcff48;
+  background: #294e64;
+  color: #fff;
+  box-shadow: 0 8px 24px #314c693b;
 }
 
-#about .hero-actions a:hover { background: #1d3d56; translate: 0 -2px; }
-#about .hero-actions a.hero-primary:hover { background: #d2faff; color: #07182a; }
+#about .hero-actions a:hover { background: #fff; translate: 0 -2px; }
+#about .hero-actions a.hero-primary:hover { background: #08465b; color: white; }
 
 #about aside {
   width: 100%;
@@ -192,10 +196,10 @@ body #about.profile, body #academic-content {
 
 #about .portrait-frame {
   padding: 6px;
-  border: 1px solid #b7eeff55;
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: linear-gradient(140deg, #8ae7ff48, #08223c80 44%, #72d9ff33);
-  box-shadow: 0 18px 60px #03091d99, 0 0 36px #28b3ff28;
+  background: linear-gradient(140deg, #e8eef5de, #94aebec7 60%, #dce8efde);
+  box-shadow: 0 18px 44px #1d334e4d;
 }
 
 #about .portrait-frame > img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; }
@@ -211,7 +215,7 @@ body #about.profile, body #academic-content {
   max-width: none;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #091c31de;
+  background: #e3edf4ef;
   box-shadow: none;
 }
 
@@ -222,7 +226,7 @@ body #about.profile, body #academic-content {
   border-radius: 7px;
   color: var(--ink);
 }
-#about .portrait-dock a:is(:hover, :focus-visible) { background: #4fbbef35; color: var(--link); transform: none; }
+#about .portrait-dock a:is(:hover, :focus-visible) { background: #a5c2d769; color: var(--link); transform: none; }
 #about .portrait-dock svg { width: 17px; height: 17px; }
 #about .profile-meta > a { display: inline-block; font-size: 13px; }
 #about .intro-launch { margin: 7px 0 0; }
@@ -360,10 +364,15 @@ body .mountain-content { isolation: isolate; }
   #about .biography p { font-size: 14px; line-height: 1.58; }
   #about .biography .profile-lead { font-size: 16px; }
   .hero-atmosphere {
+    --city-x: 73%;
+    --city-y: 100%;
+    --city-height: 100%;
     background:
-      linear-gradient(170deg, #081222fa, #081222db 50%, #08122274 76%, #08122277),
-      url("airspace-city.webp") 73% bottom / auto 77% no-repeat,
-      #0b182b;
+      url("airspace-overcast.webp") var(--city-x) var(--city-y) / auto var(--city-height) no-repeat,
+      #b8c7d0;
+  }
+  .hero-atmosphere::before {
+    background-image: linear-gradient(175deg, #c9d5dfbd 3%, #cfdae3d9 43%, #bccdd9ad 63%, #819aa92b 83%, #60798c21);
   }
   #about aside {
     display: grid;
@@ -397,4 +406,78 @@ body .mountain-content { isolation: isolate; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-atmosphere { --beam-x: 72%; --beam-y: 68%; }
+}
+
+/* The canvas uses the same framing as the river image at every width. */
+:is(.hero-flights, .hero-rain) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--city-x) var(--city-y);
+}
+
+.flight-motion {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #40778d65;
+  border-radius: 9px;
+  background: #e7eef4ed;
+  color: #11475c;
+}
+
+.flight-motion::before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 11px;
+  border-inline: 2px solid currentColor;
+}
+
+.flight-motion[data-paused="true"]::before {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border: 0;
+  border-block: 6px solid transparent;
+  border-left: 8px solid currentColor;
+}
+
+.flight-motion:hover { background: #fff; color: #034458; }
+
+@media (max-width: 650px) {
+  :is(.hero-flights, .hero-rain) {
+    inset: auto auto 0 var(--city-x);
+    width: auto;
+    height: var(--city-height);
+    transform: translateX(calc(-1 * var(--city-x)));
+    object-fit: fill;
+  }
+  .flight-motion { right: 9px; bottom: 9px; width: 34px; height: 34px; }
+}
+
+#about .profile-meta > a {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #e5edf4e6;
+}
+
+#about #intro-play {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #e4edf4ea;
+  color: #16455b;
+}
+
+.hero-rain { z-index: 2; }
+
+@media (max-width: 650px) {
+  #about #intro-play { width: calc(100% - 26px); margin-inline: 0 auto; }
 }
