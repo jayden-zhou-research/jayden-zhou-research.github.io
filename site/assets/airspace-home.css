@@ -483,3 +483,103 @@ body .mountain-content { isolation: isolate; }
   #about.profile { padding-bottom: 86px; }
   #about #intro-play { width: calc(100% - 26px); margin-inline: 0 auto; }
 }
+
+/* Keep one river scene in view while the content scrolls above it. */
+.weather-page {
+  --river-x: 50%;
+  --river-y: 85%;
+  --weather-control-gap: 16px;
+  --reading-surface: color-mix(in srgb, var(--panel) 85%, transparent);
+  isolation: isolate;
+}
+
+.weather-page .page-weather {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0;
+  background: url("airspace-overcast.webp") var(--river-x) var(--river-y) / cover no-repeat, #78909e;
+}
+
+.weather-page .page-weather::before {
+  background: linear-gradient(160deg, #c8dce63d, #38586626);
+}
+
+.weather-page .page-weather :is(.hero-flights, #whale-water[data-river-fish]),
+.weather-page #page-rain.page-rain {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--river-x) var(--river-y);
+  transform: none;
+}
+
+.weather-page #page-rain.page-rain {
+  position: fixed;
+  z-index: 65;
+  opacity: .66;
+  pointer-events: none;
+}
+
+.weather-page #about.profile {
+  background: linear-gradient(108deg, #d5e1e8eb 2%, #cfdee7d1 47%, #9fb5c15e 76%, #5f7f8c42);
+  box-shadow: 0 18px 48px #142d4238;
+}
+
+body.weather-page #academic-content > section,
+.weather-page .research-shortcuts a {
+  background: var(--reading-surface);
+}
+
+.weather-page #publications tr[data-tags],
+body.weather-page #academic-content #project-list .research-project {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+.weather-page .research-shortcuts a:hover { background: var(--highlight); }
+
+.weather-page .flight-motion {
+  position: fixed;
+  z-index: 99;
+  right: max(var(--weather-control-gap), env(safe-area-inset-right));
+  bottom: max(var(--weather-control-gap), env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: 0 3px 13px #14293732;
+}
+
+.weather-page .mountain-stage,
+.weather-page .mountain-content { min-height: 0; }
+.weather-page .mountain-stage::before { display: none; }
+
+.weather-page .mountain-content {
+  padding: 46px var(--edge) 72px;
+  background: #142b3bbd;
+}
+
+@media (min-width: 701px) {
+  .weather-page #backToTop {
+    right: max(var(--weather-control-gap), env(safe-area-inset-right));
+    bottom: calc(max(var(--weather-control-gap), env(safe-area-inset-bottom)) + 54px);
+  }
+  .weather-page:has(.flight-motion[hidden]) #backToTop {
+    bottom: max(var(--weather-control-gap), env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 650px) {
+  .weather-page { --river-x: 71%; --river-y: 100%; --weather-control-gap: 12px; }
+  .weather-page #about.profile {
+    background: linear-gradient(177deg, #cbd8e3ed 5%, #cfdae3e0 60%, #9fb2bd74 94%);
+    padding-bottom: 64px;
+  }
+  .weather-page #page-rain.page-rain { opacity: .57; }
+}
+
+@media print, (forced-colors: active) {
+  .weather-page .page-weather,
+  .weather-page #page-rain.page-rain,
+  .weather-page .flight-motion { display: none; }
+}

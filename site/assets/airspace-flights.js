@@ -4,9 +4,9 @@
   const rain = document.querySelector('.hero-rain')?.getContext('2d');
   if (!context || !rain) return;
 
-  const hero = canvas.closest('#about');
-  const fish = hero.querySelector('[data-river-fish]');
-  const control = hero.querySelector('.flight-motion');
+  const scene = canvas.closest('.hero-atmosphere');
+  const fish = scene.querySelector('[data-river-fish]');
+  const control = document.querySelector('.flight-motion');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const river = new Image();
   river.src = new URL('airspace-overcast.webp', document.currentScript.src).href;
@@ -215,7 +215,8 @@
   river.addEventListener('load', updatePlayback);
   motion.addEventListener('change', updatePlayback);
   document.addEventListener('visibilitychange', updatePlayback);
-  if ('IntersectionObserver' in window) {
+  const hero = scene.closest('#about');
+  if (hero && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       updatePlayback();
