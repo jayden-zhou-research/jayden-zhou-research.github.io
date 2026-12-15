@@ -13,11 +13,13 @@
   <link rel="stylesheet" href="assets/reference-publications.css">
   <link rel="stylesheet" href="assets/academic-glass.css">
   <link rel="stylesheet" href="assets/zhou-home.css?v=publication-groups">
-  <link rel="stylesheet" href="assets/airspace-home.css?v=1">
-  <script>document.documentElement.dataset.theme = 'dark'; try { document.documentElement.dataset.theme = localStorage.getItem('zhou-theme') || 'dark'; } catch {}</script>
+  <link rel="stylesheet" href="assets/airspace-home.css?v=overcast-1">
+  <script>document.documentElement.dataset.theme = 'light'; try { document.documentElement.dataset.theme = localStorage.getItem('zhou-theme') || 'light'; } catch {}</script>
   <script defer src="assets/zhou-home.js?v=publication-groups"></script>
   <script defer src="assets/academic-glass.js"></script>
   <script defer src="assets/airspace-home.js?v=1"></script>
+  <script defer src="assets/ascii-ocean.js?v=river-fish-1"></script>
+  <script defer src="assets/airspace-flights.js?v=overcast-1"></script>
   <title>Longyu Zhou | Academic Homepage</title>
 </head>
 <body>
@@ -31,13 +33,18 @@
       <a href="#experience">Experience</a>
       <a href="#projects-heading">Projects</a>
     </nav>
-    <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
       <svg class="moon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"></path></svg>
       <svg class="sun" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
     </button>
   </header>
   <section id="about" class="profile" aria-labelledby="profile-name">
-    <div class="hero-atmosphere" aria-hidden="true"></div>
+    <div class="hero-atmosphere" aria-hidden="true">
+      <canvas class="hero-flights" width="1536" height="1024"></canvas>
+      <canvas id="whale-water" data-river-fish width="1536" height="1024"></canvas>
+      <canvas class="hero-rain" width="1536" height="1024"></canvas>
+    </div>
+    <button class="flight-motion" type="button" aria-label="Pause background animation" title="Pause background animation" hidden></button>
   <div class="biography">
     <div class="profile-names"><h1 id="profile-name">Longyu <span>Zhou</span></h1></div>
     <p class="profile-lead">I am an Assistant Professor in the College of Computing and Artificial Intelligence at <a href="https://www.uaeu.ac.ae/">United Arab Emirates University</a> in Al Ain, Abu Dhabi, UAE. My research spans <strong>the low-altitude economy, AI-native radio access networks (AI-RAN), physical AI, and digital twins</strong>.</p>
